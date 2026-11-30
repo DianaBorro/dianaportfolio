@@ -13,8 +13,10 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.4",
     "astro": "^7.4.5",
+    "marked": "^18.4.0",
     "tailwindcss": "^4.3.4"
   }
 }
