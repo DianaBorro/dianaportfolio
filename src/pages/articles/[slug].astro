@@ -1,0 +1,66 @@
+---
+import '../../styles/global.css';
+import { marked } from 'marked';
+import { supabase } from '../../lib/supabase';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+
+export async function getStaticPaths() {
+    const { data: articles } = await supabase
+        .from('articles')
+        .select('*')
+        .eq('published', true);
+
+    return (articles || []).map((article) => ({
+        params: { slug: article.slug },
+        props: { article },
+    }));
+}
+
+const { article } = Astro.props;
+const htmlContent = await marked.parse(article.content);
+---
+
+<Layout title={`${article.title} | Diana Borro`} description={`${article.description}`}>
+    <Header />
+
+    <main class="min-h-screen bg-brand-bg text-brand-text pt-32 pb-24 px-6">
+        <article class="max-w-3xl mx-auto animate-reveal-text">
+            <a
+                    href="/articles"
+                    class="inline-block text-xs font-mono uppercase tracking-wider text-brand-muted hover:text-brand-text transition-colors"
+            >
+                ← Back to Articles
+            </a>
+
+            <div class="mt-8 border-b border-white/15 pb-8">
+                <p class="text-xs font-mono uppercase tracking-widest text-brand-muted">
+                    // {article.category || 'Article'}
+                </p>
+                <h1 class="text-3xl md:text-5xl font-bold mt-3 leading-tight tracking-tight">
+                    {article.title}
+                </h1>
+                <time class="block text-xs font-mono text-brand-muted mt-4">
+                    {new Date(article.created_at).toLocaleDateString('en-US', {
+                        dateStyle: 'long',
+                    })}
+                </time>
+            </div>
+
+            <div
+                    class="mt-10 text-base md:text-lg leading-relaxed text-brand-text/90
+          [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:font-bold [&_h2]:text-brand-text [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:tracking-tight
+          [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-brand-text [&_h3]:mt-8 [&_h3]:mb-3
+          [&_p]:mb-6
+          [&_strong]:font-semibold [&_strong]:text-white
+          [&_em]:italic [&_em]:text-brand-text
+          [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ul]:space-y-2
+          [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_ol]:space-y-2
+          [&_blockquote]:border-l-2 [&_blockquote]:border-white/40 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-brand-muted [&_blockquote]:my-6
+          [&_a]:underline [&_a]:text-white hover:[&_a]:text-zinc-300
+          [&_code]:font-mono [&_code]:text-sm [&_code]:bg-white/10 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded"
+                    set:html={htmlContent}
+            />
+        </article>
+    </main>
+</Layout>

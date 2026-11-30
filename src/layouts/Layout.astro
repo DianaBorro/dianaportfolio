@@ -1,5 +1,4 @@
 ---
-// Riceve i dati SEO in modo dinamico dalle singole pagine
 interface Props {
 	title: string;
 	description: string;
@@ -16,13 +15,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<link rel="icon" type="image/png" href="/DianaFoto.png" />
 
-	<!-- 1. I fondamentali dell'On-Page SEO -->
 	<title>{title}</title>
 	<meta name="description" content={description} />
 	<link rel="canonical" href={canonicalURL} />
 	<link rel="sitemap" href="/sitemap-index.xml" />
 
-	<!-- 2. Open Graph (Per far vedere l'anteprima quando il sito si condivide su WhatsApp/Social) -->
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:type" content="website" />
